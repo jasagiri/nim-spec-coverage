@@ -1,0 +1,25 @@
+{
+  "sources": [
+    "src/spec_coverage.nim"
+  ],
+  "buildCommand": "mkdir -p bin/tests && nim c --hints:off --nimcache:nc/spec_coverage -o:bin/tests/spec_coverage src/spec_coverage.nim && nim c --hints:off --nimcache:nc/spec_trace -o:bin/tests/spec_trace src/spec_trace.nim && nim c --hints:off --nimcache:nc/test_spec_coverage -o:bin/tests/test_spec_coverage tests/external/test_spec_coverage.nim && nim c --hints:off --nimcache:nc/test_spec_trace -o:bin/tests/test_spec_trace tests/external/test_spec_trace.nim && nim c --hints:off --nimcache:nc/test_edges_coverage -o:bin/tests/test_edges_coverage tests/external/test_edges_coverage.nim && nim c --hints:off --nimcache:nc/test_edges_sentences -o:bin/tests/test_edges_sentences tests/external/test_edges_sentences.nim",
+  "testCommand": "./bin/tests/test_spec_coverage && ./bin/tests/test_spec_trace && ./bin/tests/test_edges_coverage && ./bin/tests/test_edges_sentences",
+  "testOutput": "unittest",
+  "mutators": [
+    "AOR",
+    "ROR",
+    "LOR",
+    "BLR",
+    "SDL",
+    "RVR",
+    "LBR",
+    "CVR"
+  ],
+  "parallelism": 2,
+  "reports": [
+    "console",
+    "json"
+  ],
+  "outputDir": ".nim-muter/spec_coverage",
+  "incremental": false
+}

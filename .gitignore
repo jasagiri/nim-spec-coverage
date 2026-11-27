@@ -1,0 +1,6 @@
+.DS_Store
+bin/
+nimcache/
+.nim-muter/
+tests/scaffold/
+nc/

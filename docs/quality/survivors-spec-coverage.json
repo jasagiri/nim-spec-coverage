@@ -1,0 +1,1064 @@
+{
+  "survivors": [
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:dc776d7a39a16cf2:0",
+      "file": "src/spec_coverage.nim",
+      "line": 63,
+      "mutator": "CVR",
+      "original": "1",
+      "replacement": "2",
+      "class": "equivalent",
+      "reason": "Two literals 1 exist on line 63; the `text[j+2]` variant would break `PAY-X402-24` (SEG-03 test) so the survivor is `j + 2 < n and isUpperLetter(text[j+1])`. It differs only for a trailing `-C` at the end of the text, where the original returns (\"\", n) and the mutant (\"\", j); extractIds then rescans `-C` and reaches the same (\"\", n), so no ID or output differs. isDeclarableId reads only [0]."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:1223d4bcd88353e9:0",
+      "file": "src/spec_coverage.nim",
+      "line": 73,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "The surviving 0 to 1 is `candidate.len > 1`; the `candidate[1]` and `idAt(candidate, 1, 2)` variants are killed by X402-20 and every declaration. A 1-char candidate never equals idAt's result (an ID needs at least 4 chars), so len 1 gives false either way, and len 0 is false both ways."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:BLR:20ecd66897215e33:0",
+      "file": "src/spec_coverage.nim",
+      "line": 79,
+      "mutator": "BLR",
+      "original": "false",
+      "replacement": "true",
+      "class": "equivalent",
+      "reason": "Also stripping trailing whitespace cannot change `startsWith(\"- **\")` nor the text before the first `**` found at index 4 or later, since `**` is non-whitespace and the candidate lies before it. Result is identical for every line."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:RVR:8f4df3dbd99990fb:0",
+      "file": "src/spec_coverage.nim",
+      "line": 80,
+      "mutator": "RVR",
+      "original": "return \"\"",
+      "replacement": "<return default>",
+      "class": "equivalent",
+      "reason": "The default value of string is \"\", the same as the original `return \"\"`."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:ceb36567f76d222d:0",
+      "file": "src/spec_coverage.nim",
+      "line": 81,
+      "mutator": "CVR",
+      "original": "4",
+      "replacement": "5",
+      "class": "equivalent",
+      "reason": "find(\"**\", 5) differs from find(\"**\", 4) only when `**` sits at index 4 (`- ****`). The original gives candidate \"\", the mutant a candidate that starts with `*` (or -1); neither is declarable, so both return \"\"."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:2171eff6c0915bcc:0",
+      "file": "src/spec_coverage.nim",
+      "line": 82,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "closeIdx is -1 or at least 4 (search starts at 4), so `closeIdx < 1` equals `closeIdx < 0`."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:ROR:c3f79c69ebe954c0:0",
+      "file": "src/spec_coverage.nim",
+      "line": 82,
+      "mutator": "ROR",
+      "original": "closeIdx < 0",
+      "replacement": "<< -> <=>",
+      "class": "equivalent",
+      "reason": "closeIdx is -1 or at least 4, so `closeIdx <= 0` (and `== 0`, which never fires and falls to an empty or non-declarable slice) equals `closeIdx < 0`."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:RVR:ea6eb9ca386d9c4c:0",
+      "file": "src/spec_coverage.nim",
+      "line": 82,
+      "mutator": "RVR",
+      "original": "return \"\"",
+      "replacement": "<return default>",
+      "class": "equivalent",
+      "reason": "The default value of string is \"\", the same as the original `return \"\"`."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:BLR:20ecd66897215e33:1",
+      "file": "src/spec_coverage.nim",
+      "line": 89,
+      "mutator": "BLR",
+      "original": "false",
+      "replacement": "true",
+      "class": "equivalent",
+      "reason": "Stripping trailing whitespace of the row does not change `startsWith(\"|\")`, nor find('|', 1), nor the stripped first cell: a cell with no closing bar is stripped anyway, and `|` alone gives the empty slice either way."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:RVR:85056a844478c2fd:0",
+      "file": "src/spec_coverage.nim",
+      "line": 90,
+      "mutator": "RVR",
+      "original": "return \"\"",
+      "replacement": "<return default>",
+      "class": "equivalent",
+      "reason": "The default value of string is \"\", the same as the original `return \"\"`."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:bc6a2c3d4074d60e:0",
+      "file": "src/spec_coverage.nim",
+      "line": 91,
+      "mutator": "CVR",
+      "original": "1",
+      "replacement": "2",
+      "class": "equivalent",
+      "reason": "find('|', 2) differs from find('|', 1) only for an empty first cell (`||`). The original cell is \"\" and the mutant's cell starts with `|` or is `|...`; neither is declarable."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:6afd00162435fd2e:0",
+      "file": "src/spec_coverage.nim",
+      "line": 92,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "closeIdx comes from find('|', 1), so it is -1 or at least 1; `closeIdx < 1` equals `closeIdx < 0`."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:ROR:da71a28064916612:0",
+      "file": "src/spec_coverage.nim",
+      "line": 92,
+      "mutator": "ROR",
+      "original": "closeIdx < 0",
+      "replacement": "<< -> <=>",
+      "class": "equivalent",
+      "reason": "closeIdx comes from find('|', 1), so it is -1 or at least 1; `closeIdx <= 0` equals `closeIdx < 0`."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:f307027354d40ece:0",
+      "file": "src/spec_coverage.nim",
+      "line": 103,
+      "mutator": "CVR",
+      "original": "2",
+      "replacement": "3",
+      "class": "equivalent",
+      "reason": "Only `parts.len == 2` differs (a row with a single `|`): the original gives at most one cell, the mutant none. That cell is cells[0], which for any declared row is the ID itself (never starts with 測定), and a header `| 確かめ方` at column 0 can never measure anything for the same reason."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:ROR:674c8df14318bf6f:0",
+      "file": "src/spec_coverage.nim",
+      "line": 103,
+      "mutator": "ROR",
+      "original": "parts.len < 2",
+      "replacement": "<< -> <=>",
+      "class": "equivalent",
+      "reason": "`parts.len <= 2` differs from `< 2` only at len 2, the same case as the CVR 2 to 3 mutant: cells[0] is the ID cell of a declared row and cannot start with 測定."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:AOR:30012c371ffa2514:0",
+      "file": "src/spec_coverage.nim",
+      "line": 105,
+      "mutator": "AOR",
+      "original": "parts.len - 1",
+      "replacement": "<- -> +>",
+      "class": "equivalent",
+      "reason": "`setLen(len + 1)` only appends an empty cell. An empty cell is never equal to 確かめ方 and never starts with 測定, and a column past the real end already reads as unmeasured."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:SDL:bf610d226f92b255:0",
+      "file": "src/spec_coverage.nim",
+      "line": 105,
+      "mutator": "SDL",
+      "original": "parts.setLen(parts.len - 1)",
+      "replacement": "discard",
+      "class": "equivalent",
+      "reason": "Keeping the trailing empty cell has the same effect as the previous entry: an extra \"\" at the end cannot match 確かめ方 or 測定."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:749a9fc63199f7c6:0",
+      "file": "src/spec_coverage.nim",
+      "line": 116,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "idAt returns \"\" or an ID of at least 4 chars (a part, `-`, 2 digits), so `id.len > 1` equals `id.len > 0`."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:d1efedbfaba4c552:0",
+      "file": "src/spec_coverage.nim",
+      "line": 177,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "Assuming this is the first literal (`exceptIdx >= 1`): text is stripped before find, so `\" except \"` is never at index 0 and `>= 1` equals `>= 0`. Fingerprints :0 and :1 are assigned by source order; if the harness numbered them the other way, swap the two classes."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:LBR:b02a4590a731acce:0",
+      "file": "src/spec_coverage.nim",
+      "line": 177,
+      "mutator": "LBR",
+      "original": "0 ..< exceptIdx",
+      "replacement": "<..< -> ..>",
+      "class": "equivalent",
+      "reason": "`text[0 .. exceptIdx]` only adds the space at exceptIdx, and the result is stripped."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:ROR:6fe85972c4f3c40e:0",
+      "file": "src/spec_coverage.nim",
+      "line": 177,
+      "mutator": "ROR",
+      "original": "exceptIdx >= 0",
+      "replacement": "<>= -> >>",
+      "class": "equivalent",
+      "reason": "`exceptIdx > 0` equals `>= 0` because text is stripped, so a hit is never at index 0."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:fe28ff0c1a27c6c8:0",
+      "file": "src/spec_coverage.nim",
+      "line": 180,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "`asIdx >= 1` equals `asIdx >= 0`: text is stripped, so `\" as \"` is never found at index 0."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:ROR:61c5da81b8743399:0",
+      "file": "src/spec_coverage.nim",
+      "line": 180,
+      "mutator": "ROR",
+      "original": "asIdx >= 0",
+      "replacement": "<>= -> >>",
+      "class": "equivalent",
+      "reason": "`asIdx > 0` equals `asIdx >= 0` for the same reason (a stripped text cannot start with the space of `\" as \"`)."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:LBR:32718d58b428b1d5:0",
+      "file": "src/spec_coverage.nim",
+      "line": 182,
+      "mutator": "LBR",
+      "original": "0 ..< asIdx",
+      "replacement": "<..< -> ..>",
+      "class": "equivalent",
+      "reason": "`text[0 .. asIdx]` only adds the space at asIdx, and the result is stripped."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:5221dca6e45db5fb:0",
+      "file": "src/spec_coverage.nim",
+      "line": 185,
+      "mutator": "CVR",
+      "original": "1",
+      "replacement": "2",
+      "class": "equivalent",
+      "reason": "The only survivor can be rsplit('/', maxsplit = 2): with maxsplit of at least 1 the last piece is always the text after the final `/`; the `[^2]` variant would crash on every plain `import pkg` and is killed."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:LBR:b80ec7e6eebdb928:0",
+      "file": "src/spec_coverage.nim",
+      "line": 207,
+      "mutator": "LBR",
+      "original": "0 ..< importIdx",
+      "replacement": "<..< -> ..>",
+      "class": "equivalent",
+      "reason": "`body[0 .. importIdx]` only adds the space before `import`; reading() strips the item."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:ROR:217c0fd5b1bcff7e:0",
+      "file": "src/spec_coverage.nim",
+      "line": 207,
+      "mutator": "ROR",
+      "original": "importIdx > 0",
+      "replacement": "<> -> >=>",
+      "class": "equivalent",
+      "reason": "With `>= 0`: body is stripped, so ` import` is never at index 0 and -1 stays excluded; the result equals `> 0`."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:2505ddba9f86c966:0",
+      "file": "src/spec_coverage.nim",
+      "line": 213,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "accepted",
+      "reason": "Differs only for an item that begins with '[' (import [a, b]), which is not Nim syntax and does not occur in test files; ADR-SPC-0001 declines to decide it (2026-11-27)."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:ROR:e5fec6d50e5c58f2:0",
+      "file": "src/spec_coverage.nim",
+      "line": 213,
+      "mutator": "ROR",
+      "original": "open < 0",
+      "replacement": "<< -> <=>",
+      "class": "accepted",
+      "reason": "Differs only for an item that begins with '[' (import [a, b]), which is not Nim syntax and does not occur in test files; ADR-SPC-0001 declines to decide it (2026-11-27)."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:ROR:98305e7501673ba4:0",
+      "file": "src/spec_coverage.nim",
+      "line": 217,
+      "mutator": "ROR",
+      "original": "close < open",
+      "replacement": "<< -> <=>",
+      "class": "equivalent",
+      "reason": "close (rfind of `]`) and open (find of `[`) are different chars, so close == open never happens; `<=` and `==` give the same continue (or an empty slice then no item) as `<`."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:ROR:d0e2409b5d3c49bd:0",
+      "file": "src/spec_coverage.nim",
+      "line": 220,
+      "mutator": "ROR",
+      "original": "inner.strip().len > 0",
+      "replacement": "<> -> >=>",
+      "class": "equivalent",
+      "reason": "`>= 0` only adds empty inner items (`pkg/[a,]`); reading() then makes the path `pkg/` + `.nim`, i.e. a file literally named `.nim`, which no module name can denote, so nothing resolves and nothing is added."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:SDL:f4ff8850f26cbd3c:0",
+      "file": "src/spec_coverage.nim",
+      "line": 268,
+      "mutator": "SDL",
+      "original": "adrFiles.sort()",
+      "replacement": "discard",
+      "class": "equivalent",
+      "reason": "Equivalent on POSIX, where it was measured: walkFiles calls glob(pattern, 0, ...) (std/private/osdirs.nim), which returns the names sorted, and the tool never calls setlocale, so the C collation equals Nim's cmp. The scrambled-order E test (DEC-03/SCN-01/LNT-10) passes with the mutant there. The sort stays for Windows, where walkFiles returns the directory order."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:BLR:353a8d8aa0380d61:0",
+      "file": "src/spec_coverage.nim",
+      "line": 282,
+      "mutator": "BLR",
+      "original": "true",
+      "replacement": "false",
+      "class": "equivalent",
+      "reason": "declaredSeen's value is never read; every use is hasKey, which is true for either value."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:9a582cdcec896a06:0",
+      "file": "src/spec_coverage.nim",
+      "line": 292,
+      "mutator": "CVR",
+      "original": "-1",
+      "replacement": "0",
+      "class": "equivalent",
+      "reason": "The initial `column` is never read: inTable starts false, so the first row of every table assigns column before line 304 uses it."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:BLR:f1ab128f46a4bb20:0",
+      "file": "src/spec_coverage.nim",
+      "line": 294,
+      "mutator": "BLR",
+      "original": "false",
+      "replacement": "true",
+      "class": "equivalent",
+      "reason": "Also stripping trailing whitespace does not change whether the left-stripped line starts with `|`."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:2b0da64f652e968e:0",
+      "file": "src/spec_coverage.nim",
+      "line": 304,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "The mutant only changes the case column == 0 (確かめ方 is the first cell). A row counts as a declaration only when cell 0 is a declarable ID (tableIdOnLine, isDeclarableId), which begins with an ASCII capital, so cells[0] can never start with 測定 and the row is never measured either way."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:ROR:25898079d661b83d:0",
+      "file": "src/spec_coverage.nim",
+      "line": 304,
+      "mutator": "ROR",
+      "original": "column >= 0",
+      "replacement": "<>= -> >>",
+      "class": "equivalent",
+      "reason": "`column > 0` differs from `column >= 0` only at column == 0, where cells[0] is the ID cell (see the CVR mutant on line 304). An ID never starts with 測定, so no row is measured in either version."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:BLR:353a8d8aa0380d61:1",
+      "file": "src/spec_coverage.nim",
+      "line": 310,
+      "mutator": "BLR",
+      "original": "true",
+      "replacement": "false",
+      "class": "equivalent",
+      "reason": "declaredSeen is a Table[string,bool] that is only ever queried with hasKey (lines 281, 309, 350, 521); the stored value is never read, so true->false changes nothing."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:SDL:93b633b21893dd72:0",
+      "file": "src/spec_coverage.nim",
+      "line": 331,
+      "mutator": "SDL",
+      "original": "features.sort()",
+      "replacement": "discard",
+      "class": "equivalent",
+      "reason": "Equivalent on POSIX, where it was measured: walkFiles calls glob(pattern, 0, ...) (std/private/osdirs.nim), which returns the names sorted, and the tool never calls setlocale, so the C collation equals Nim's cmp. The scrambled-order E test (DEC-03/SCN-01/LNT-10) passes with the mutant there. The sort stays for Windows, where walkFiles returns the directory order."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:BLR:353a8d8aa0380d61:2",
+      "file": "src/spec_coverage.nim",
+      "line": 351,
+      "mutator": "BLR",
+      "original": "true",
+      "replacement": "false",
+      "class": "equivalent",
+      "reason": "declaredSeen's values are never read, only hasKey (same as the line 310 mutant)."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:cf1e907681f63d64:0",
+      "file": "src/spec_coverage.nim",
+      "line": 355,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "`colon < 1` vs `colon < 0` differ only for colon == 0, but this branch runs only for a line that starts with Scenario/シナリオ/テンプレ, so ':' is never at index 0 (find gives -1 or >= 8)."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:ROR:00b4dc923f23348e:0",
+      "file": "src/spec_coverage.nim",
+      "line": 355,
+      "mutator": "ROR",
+      "original": "colon < 0",
+      "replacement": "<< -> <=>",
+      "class": "equivalent",
+      "reason": "`colon <= 0` vs `colon < 0` differ only for colon == 0, which is impossible because the line begins with a Scenario keyword (see the CVR mutant on line 355)."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:237092f019f4bea0:0",
+      "file": "src/spec_coverage.nim",
+      "line": 377,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "`markerFor(normal).len > 1` vs `> 0`: markerFor returns '' or '# SPEC:' / '// SPEC:' (lengths 7 and 8), so the length is never 1."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:BLR:9bfe28baf6a5baf7:0",
+      "file": "src/spec_coverage.nim",
+      "line": 378,
+      "mutator": "BLR",
+      "original": "true",
+      "replacement": "false",
+      "class": "equivalent",
+      "reason": "fileSeen is only queried with hasKey (line 377); the stored bool is never read."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:17ce724789bf6408:0",
+      "file": "src/spec_coverage.nim",
+      "line": 428,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "`target.len > 1` vs `> 0`: target is '' or an absolute path ending in '.nim' (length at least 5), never length 1."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:d036f239298f026b:0",
+      "file": "src/spec_coverage.nim",
+      "line": 621,
+      "mutator": "CVR",
+      "original": "1",
+      "replacement": "2",
+      "class": "accepted",
+      "reason": "Searching for the closing backtick from i+2 instead of i+1 differs only for an adjacent pair '``' (original: empty span becomes 'C'; mutant: literal or paired with a later backtick). LNT-09 says nothing about an empty pair, and in Markdown '``' is not a code span anyway, so pinning it would freeze an accident."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:ROR:dd0aeca3ea547242:0",
+      "file": "src/spec_coverage.nim",
+      "line": 622,
+      "mutator": "ROR",
+      "original": "close > i",
+      "replacement": "<> -> >=>",
+      "class": "equivalent",
+      "reason": "close comes from find('`', i+1), so it is either -1 or >= i+1; 'close > i' and 'close >= i' agree for every value (close == i is impossible and -1 >= i is false for i >= 0)."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:ROR:b18eaf9e0f5744cc:0",
+      "file": "src/spec_coverage.nim",
+      "line": 636,
+      "mutator": "ROR",
+      "original": "rest.strip().len > 0",
+      "replacement": "<> -> >=>",
+      "class": "equivalent",
+      "reason": "The two operators differ only for a blank rest. cutSentences makes every piece non-blank unless the whole text is blank, and the loop only continues with a non-blank remainder, so a blank rest occurs only for an empty statement, where the count is 1 instead of 0; lintLine reports only 'sentences > 1', so no output changes."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:SDL:f4ff8850f26cbd3c:1",
+      "file": "src/spec_coverage.nim",
+      "line": 659,
+      "mutator": "SDL",
+      "original": "adrFiles.sort()",
+      "replacement": "discard",
+      "class": "equivalent",
+      "reason": "Equivalent on POSIX, where it was measured: walkFiles calls glob(pattern, 0, ...) (std/private/osdirs.nim), which returns the names sorted, and the tool never calls setlocale, so the C collation equals Nim's cmp. The scrambled-order E test (DEC-03/SCN-01/LNT-10) passes with the mutant there. The sort stays for Windows, where walkFiles returns the directory order."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:BLR:20ecd66897215e33:2",
+      "file": "src/spec_coverage.nim",
+      "line": 667,
+      "mutator": "BLR",
+      "original": "false",
+      "replacement": "true",
+      "class": "equivalent",
+      "reason": "trailing = true only strips trailing white space from the statement line; the statement goes through collapseSpace (which trims both ends) before sentences are counted and upperWordsIn is unaffected by trailing blanks, so lint output cannot change."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:bbc590d67ced7a37:0",
+      "file": "src/spec_coverage.nim",
+      "line": 668,
+      "mutator": "CVR",
+      "original": "4",
+      "replacement": "5",
+      "class": "equivalent",
+      "reason": "Here s is left-trimmed and starts with '- **'; the ID has at least 5 characters (SEG-01), so the closing '**' is at index 9 or later. A search from 4 or from 5 finds the same closing '**' (the opening one is at index 2)."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:ba41ae8d733fa505:0",
+      "file": "src/spec_coverage.nim",
+      "line": 670,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "'lines[next].len > 1' differs from '> 0' only for a one-byte line; such a line is either empty-looking or a single white-space byte (fails the strip().len > 0 check anyway) or starts with a non-white-space byte (fails the Whitespace check), so the whole condition is unchanged."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:CVR:b08b9214d0f79a6c:0",
+      "file": "src/spec_coverage.nim",
+      "line": 679,
+      "mutator": "CVR",
+      "original": "-1",
+      "replacement": "0",
+      "class": "equivalent",
+      "reason": "The initial value of column is never read: every row reaches line 692 only after inTable was set to true on the first '|' row of the block, which assigns column from that table's header first."
+    },
+    {
+      "fingerprint": "src/spec_coverage.nim:BLR:92c514e79cbbbf9f:0",
+      "file": "src/spec_coverage.nim",
+      "line": 682,
+      "mutator": "BLR",
+      "original": "false",
+      "replacement": "true",
+      "class": "equivalent",
+      "reason": "trailing = true only changes the end of the line; the check is startsWith('|'), which depends on the start, and a white-space-only line fails it either way."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:6e0454a53452b09b:0",
+      "file": "src/spec_sentences.nim",
+      "line": 61,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "lastEnd's initial value is only read when first >= 0, and then it was assigned in the same iteration that set first; when first < 0 the result is \"\" and lastEnd is not read."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:BLR:81000df7e5a17b25:0",
+      "file": "src/spec_sentences.nim",
+      "line": 75,
+      "mutator": "BLR",
+      "original": "false",
+      "replacement": "true",
+      "class": "equivalent",
+      "reason": "pending is only used with `pending and result.len > 0`; while the result is empty (the only time the initial value is read, before the first non-space character) the second term is false, so the initial value cannot show."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:41c5e1be0d9429a1:3",
+      "file": "src/spec_sentences.nim",
+      "line": 110,
+      "mutator": "ROR",
+      "original": "i < s.len",
+      "replacement": "<< -> <=>",
+      "class": "equivalent",
+      "reason": "With `i <= s.len` the extra pass has i == s.len: s[i-1] is in range (or i == 0 short-circuits for the empty string), continuesWith is false at the end for every non-empty word, so no hit and only `inc i`. Nothing is added."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:56a703bf406d1e11:0",
+      "file": "src/spec_sentences.nim",
+      "line": 117,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "`hit.len > 1`: every phrase in upperWords has at least 3 characters, so hit.len is either 0 or more than 1."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:41c5e1be0d9429a1:4",
+      "file": "src/spec_sentences.nim",
+      "line": 125,
+      "mutator": "ROR",
+      "original": "i < s.len",
+      "replacement": "<< -> <=>",
+      "class": "equivalent",
+      "reason": "With `i <= s.len` the extra pass has i == s.len: isWordBefore reads inside the string, continuesWith is false at the end for every phrase, so no hit and nothing is added (empty string: at <= 0 gives false, still no hit)."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:56a703bf406d1e11:1",
+      "file": "src/spec_sentences.nim",
+      "line": 132,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "`hit.len > 1`: every phrase in lowerWords has at least 5 characters, so hit.len is 0 or more than 1."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:a43f5280022f2dd5:0",
+      "file": "src/spec_sentences.nim",
+      "line": 143,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "`s.len > 1` differs only for a one-character line: '-', '*', '+' give 0 either way (run == 0 in the original; scan finds no digit so i == 0 in the mutant), and the empty line never reaches this proc (skipped before, line 209)."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:0e623813f0b9b054:0",
+      "file": "src/spec_sentences.nim",
+      "line": 143,
+      "mutator": "ROR",
+      "original": "s.len > 0",
+      "replacement": "<> -> >=>",
+      "class": "equivalent",
+      "reason": "`s.len >= 0` is always true; it differs from `> 0` only for the empty string, and listMarkerLen is called only with a non-empty stripped line (empty lines are handled at line 209)."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:9bc1075f39e7ddd2:0",
+      "file": "src/spec_sentences.nim",
+      "line": 158,
+      "mutator": "ROR",
+      "original": "i < s.len",
+      "replacement": "<< -> <=>",
+      "class": "equivalent",
+      "reason": "This test is reached only when s.len >= 3 and i is 1 or 2, so `i < s.len` and `i <= s.len` are both always true."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:BLR:5560bd62c2664586:0",
+      "file": "src/spec_sentences.nim",
+      "line": 162,
+      "mutator": "BLR",
+      "original": "false",
+      "replacement": "true",
+      "class": "accepted",
+      "reason": "isSeparatorRow is only called on lines starting with '|', so this `return false` is reached only by the lone line '|'. As a separator it is skipped; as a row it is a unit with no normative word, so no sentence changes. The only difference is that a row unit clears the inherited level (lead) of an intro paragraph before it. A lone '|' is not a promise anyone relies on."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:265e7b53b3f2b3a5:0",
+      "file": "src/spec_sentences.nim",
+      "line": 162,
+      "mutator": "CVR",
+      "original": "2",
+      "replacement": "3",
+      "class": "accepted",
+      "reason": "`s.len < 3` makes the two-character lines '|-', '||', '|:' rows instead of separators. A separator has no normative word, so no sentence changes; the only difference is that the row clears the inherited level of a preceding ':' intro paragraph. Such a line is not a real table separator and its handling is not a promise."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:LOR:73ff9c5aeed89511:0",
+      "file": "src/spec_sentences.nim",
+      "line": 162,
+      "mutator": "LOR",
+      "original": "s.len < 2 or s[0] != '|'",
+      "replacement": "<or -> and>",
+      "class": "accepted",
+      "reason": "Because s[0] is always '|' at the call site, `len < 2 and s[0] != '|'` is never true, so only the lone line '|' changes: it is a separator instead of a row. Observable only as clearing the inherited level before a following item; a lone '|' is not a promise."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:c80bb1ca1b395b2c:0",
+      "file": "src/spec_sentences.nim",
+      "line": 162,
+      "mutator": "ROR",
+      "original": "s.len < 2",
+      "replacement": "<< -> <=>",
+      "class": "accepted",
+      "reason": "`s.len <= 2` makes the two-character lines '|-', '||', '|:' rows instead of separators; same difference as the constant 3 (only clears the inherited level). Not a promise."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:RVR:b224efb037cade66:0",
+      "file": "src/spec_sentences.nim",
+      "line": 162,
+      "mutator": "RVR",
+      "original": "return false",
+      "replacement": "<return default>",
+      "class": "equivalent",
+      "reason": "The default value of bool is false, so `return default` is `return false`."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:SDL:b02a95a77aa2e334:1",
+      "file": "src/spec_sentences.nim",
+      "line": 177,
+      "mutator": "SDL",
+      "original": "fastRuneAt(s, next, r)",
+      "replacement": "discard",
+      "class": "equivalent",
+      "reason": "Without fastRuneAt r is Rune(0), not a space, so the single space after '>' stays in the returned text. Every consumer strips it: the parts are stripSpace'd in flush() and then joined and collapsed, so a leading space of one part never shows."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:2e7443e897e67540:0",
+      "file": "src/spec_sentences.nim",
+      "line": 186,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "`start` is assigned (line 233 or 238) whenever buffer goes from empty to non-empty, and flush() reads it only when buffer is non-empty, so the initial value is never read."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:126e6d0b2bcb5751:0",
+      "file": "src/spec_sentences.nim",
+      "line": 189,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "`lines.len > 1` differs only for a one-line document; if it is '---' the original skips it (nothing left) and the mutant reads it as a paragraph '---', which has no list marker, no normative word and so yields no sentence. All other one-line documents take the same path."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:3d7298ccfcd15b59:0",
+      "file": "src/spec_sentences.nim",
+      "line": 189,
+      "mutator": "ROR",
+      "original": "lines.len > 0",
+      "replacement": "<> -> >=>",
+      "class": "equivalent",
+      "reason": "`lines.len >= 0` is always true, and text.split('\\n') always returns at least one element, so lines[0] exists: no input differs."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:79ead65909713bf4:0",
+      "file": "src/spec_sentences.nim",
+      "line": 230,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "listMarkerLen returns 0 or i + run with i >= 1 and run >= 1, so it is never 1; 'marker > 1' and 'marker > 0' accept the same values."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:b8320f3bb0945aa3:0",
+      "file": "src/spec_sentences.nim",
+      "line": 252,
+      "mutator": "CVR",
+      "original": "1",
+      "replacement": "2",
+      "class": "equivalent",
+      "reason": "find from i+2 differs from find from i+1 only when s[i+1] == ';' ('&;'): the original then skips the reference by the guard 'semicolon > i + 1'; the mutant finds a later ';' and gets a name that starts with ';', which matches no named entity and is not '#...', so replaced stays empty and the '&' is copied: same output."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:AOR:b8119236e864b882:0",
+      "file": "src/spec_sentences.nim",
+      "line": 253,
+      "mutator": "AOR",
+      "original": "i + 1",
+      "replacement": "<+ -> ->",
+      "class": "equivalent",
+      "reason": "'semicolon > i - 1' differs from '> i + 1' only for semicolon == i + 1 ('&;'); the name is then empty, matches nothing, and replaced.len stays 0, so the '&' is copied as before."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:aacda1d10799e2f0:0",
+      "file": "src/spec_sentences.nim",
+      "line": 253,
+      "mutator": "CVR",
+      "original": "1",
+      "replacement": "2",
+      "class": "equivalent",
+      "reason": "'semicolon > i + 2' differs only for semicolon == i + 2 (a one-character name like '&x;'); no named entity is one character and a numeric one needs '#' plus a digit (two characters), so nothing is replaced either way."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:5feec6c988679296:0",
+      "file": "src/spec_sentences.nim",
+      "line": 253,
+      "mutator": "ROR",
+      "original": "semicolon > i + 1",
+      "replacement": "<> -> >=>",
+      "class": "equivalent",
+      "reason": "'semicolon >= i + 1' differs only for semicolon == i + 1 ('&;'); the name is empty, nothing matches, replaced stays empty, so the output is the same."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:cbc7d6545d9d00af:0",
+      "file": "src/spec_sentences.nim",
+      "line": 265,
+      "mutator": "CVR",
+      "original": "-1",
+      "replacement": "0",
+      "class": "equivalent",
+      "reason": "The initial value of code is always overwritten: the try assigns it, and the except assigns -1 before any later read, so the initial -1 or 0 is never observed."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:c7013c7d5fb22465:0",
+      "file": "src/spec_sentences.nim",
+      "line": 269,
+      "mutator": "CVR",
+      "original": "-1",
+      "replacement": "0",
+      "class": "equivalent",
+      "reason": "The except branch sets code to -1 or 0; both fail 'code > 0' at the next check, so replaced stays empty either way."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:9d10b73810c1f191:0",
+      "file": "src/spec_sentences.nim",
+      "line": 297,
+      "mutator": "ROR",
+      "original": "counted < pos",
+      "replacement": "<< -> <=>",
+      "class": "equivalent",
+      "reason": "lineAt is called with the offset of '<p>' or '<li>', and text[pos] there is '<', never a newline. Counting that one extra character changes no count, and later calls have a larger pos, so the line numbers are the same."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:ffb53fd9f33d1cce:0",
+      "file": "src/spec_sentences.nim",
+      "line": 302,
+      "mutator": "ROR",
+      "original": "i < text.len",
+      "replacement": "<< -> <=>",
+      "class": "equivalent",
+      "reason": "With `<=` the extra iteration has i == text.len. text[i-1] is in range (or i == 0 short-circuits). continuesWith with a non-empty pattern at start == len is false for the heading, anchor, `<p>` and `<li>` checks, so only `inc i` runs and the loop ends."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:f0e0d1984e151c83:0",
+      "file": "src/spec_sentences.nim",
+      "line": 313,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "endAt is either -1 or a k >= afterName >= 6, so it is never 0 and `endAt >= 1` has the same truth value as `endAt >= 0`."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:9f465388c31da6ef:0",
+      "file": "src/spec_sentences.nim",
+      "line": 313,
+      "mutator": "ROR",
+      "original": "endAt >= 0",
+      "replacement": "<>= -> >>",
+      "class": "equivalent",
+      "reason": "endAt is either -1 or at least 6 (a k >= afterName >= 6), never 0, so `endAt > 0` and `endAt >= 0` agree."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:AOR:b7fa8a45453d5d7d:1",
+      "file": "src/spec_sentences.nim",
+      "line": 323,
+      "mutator": "AOR",
+      "original": "close + 1",
+      "replacement": "<+ -> ->",
+      "class": "equivalent",
+      "reason": "i = close-1 only rescans the last character of the id and the closing quote. None of the recognised patterns (`### `` at a line start, the anchor string, `<p>`, `<li>`) can start at those two characters, since the next character is `\"`. Scanning then continues from the same place as the original."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:a462734863b24854:1",
+      "file": "src/spec_sentences.nim",
+      "line": 323,
+      "mutator": "CVR",
+      "original": "1",
+      "replacement": "2",
+      "class": "accepted",
+      "reason": "i = close+2 skips the character after the id's closing quote. In well-formed typedoc that is a space, `>` or a newline, and none of these is lost, since a heading after a newline still has text[i-1]=='\\n'. It differs only for malformed HTML where `<p>` or `<li>` follows the quote with no `>`. Pinning that would freeze an accident."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:7144129826454b7f:0",
+      "file": "src/spec_sentences.nim",
+      "line": 331,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "close is -1 or at least opened >= i+3, so `close >= 1` has the same truth value as `close >= 0`."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:ae7fe393ec05d72f:0",
+      "file": "src/spec_sentences.nim",
+      "line": 331,
+      "mutator": "ROR",
+      "original": "close >= 0",
+      "replacement": "<>= -> >>",
+      "class": "equivalent",
+      "reason": "close is -1 or at least opened >= i+3 > 0, never 0, so `close > 0` is the same as `close >= 0`."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:AOR:1ed83f6145b1aa05:0",
+      "file": "src/spec_sentences.nim",
+      "line": 338,
+      "mutator": "AOR",
+      "original": "close + tag.len + 3",
+      "replacement": "<+ -> ->",
+      "class": "equivalent",
+      "reason": "i = close+tag.len-3 lands 1 to 2 characters before the end tag, inside the inner text, and never before i+1. Rescanning those characters and `</p>`/`</li>` cannot match any pattern: no pattern starts with `<`+non-letter, and the heading and anchor patterns are not made of those characters. So the same units come out."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:AOR:89eb0028286b9441:0",
+      "file": "src/spec_sentences.nim",
+      "line": 338,
+      "mutator": "AOR",
+      "original": "close + tag.len",
+      "replacement": "<+ -> ->",
+      "class": "equivalent",
+      "reason": "i = close-tag.len+3 lands on `p>` or `/li>`, still inside the end tag. None of these characters starts a heading, anchor, `<p>` or `<li>`, so the scan resumes at the same effective place."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:7acf715da793caf5:0",
+      "file": "src/spec_sentences.nim",
+      "line": 340,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "`prose.len > 1` only drops one-character prose. A one-character paragraph holds no upper or lower normative word, and schemaUnits makes only ukParagraph units, so `inherited` cannot apply. sentencesOf therefore emits nothing for it either way."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:aee7bb4d21136e7d:0",
+      "file": "src/spec_sentences.nim",
+      "line": 340,
+      "mutator": "ROR",
+      "original": "prose.len > 0",
+      "replacement": "<> -> >=>",
+      "class": "equivalent",
+      "reason": "`>= 0` adds an empty-prose unit. In sentencesOf, cutSentences(\"\") gives one empty piece, which `stripSpace(piece).len > 0` drops, so no Sentence is emitted. The lead update only matters for ukItem, which schemaUnits never makes."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:9b6842e5cf7422f3:0",
+      "file": "src/spec_sentences.nim",
+      "line": 368,
+      "mutator": "ROR",
+      "original": "p <= text.len",
+      "replacement": "<<= -> <>",
+      "class": "equivalent",
+      "reason": "At p == text.len, j == len and run == 0, so `run > 0` is false and nothing is cut. Skipping that iteration changes nothing."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:38ad2bf39201767d:0",
+      "file": "src/spec_sentences.nim",
+      "line": 380,
+      "mutator": "ROR",
+      "original": "next < text.len",
+      "replacement": "<< -> <=>",
+      "class": "equivalent",
+      "reason": "The case that differs is next == text.len with run > 0, which needs the text to end in white space. Both callers (sentencesOf at line 395, lint at spec_coverage.nim:631) pass the output of collapseSpace, which has no trailing white space, so that case cannot reach cutSentences. NOTE: if cutSentences is called directly with trailing white space, the mutant reads text[len], and the result depends on bounds checking."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:ad24561f3b9b51ac:0",
+      "file": "src/spec_sentences.nim",
+      "line": 402,
+      "mutator": "ROR",
+      "original": "stripSpace(piece).len > 0",
+      "replacement": "<> -> >=>",
+      "class": "equivalent",
+      "reason": "A piece is empty only when the whole text of a unit is empty (cutSentences cuts only before a non-space and the text is collapsed). Such a unit is a paragraph of a lone '>' (items and rows cannot be empty); an empty sentence gives no output (no keyword, no lowercase, no inheritance for a paragraph) and 'last' is '' in both versions."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:383fc11f9abe3f3e:0",
+      "file": "src/spec_sentences.nim",
+      "line": 410,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "lead is either '' or a '+' join of RFC 2119 words, each at least 3 characters, so lead.len is never 1: 'lead.len > 1' accepts the same values as 'lead.len > 0'."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:f88503984f2d0f9a:0",
+      "file": "src/spec_sentences.nim",
+      "line": 418,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "level is non-empty only when taken from upper words, from lead, or as 'lower:...' with a word, each of length at least 3, so level.len is never 1."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:BLR:941cfec2b6ac8e72:0",
+      "file": "src/spec_sentences.nim",
+      "line": 424,
+      "mutator": "BLR",
+      "original": "false",
+      "replacement": "true",
+      "class": "equivalent",
+      "reason": "strip(leading = true) only also removes leading white space; the test is endsWith(':'), which depends on the last character only, and a text that is all white space has no words. The result of the condition is unchanged."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:3ab2db3861cd1c1b:0",
+      "file": "src/spec_sentences.nim",
+      "line": 424,
+      "mutator": "ROR",
+      "original": "words.len > 0",
+      "replacement": "<> -> >=>",
+      "class": "equivalent",
+      "reason": "With 'words.len >= 0' the case that changes is words empty and the text ending in ':'; lead is then words.join('+') = '', the same as the else branch."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:9f7b9d3fa52f92bb:0",
+      "file": "src/spec_sentences.nim",
+      "line": 441,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "slash is -1 or the index of '/', which cannot be 0 for a path relative to the place. In the only case that could differ (slash == 0) relative[0 ..< 0] is '' like the other branch, so the version is the same."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:4d5aaba4af275013:0",
+      "file": "src/spec_sentences.nim",
+      "line": 441,
+      "mutator": "ROR",
+      "original": "slash < 0",
+      "replacement": "<< -> <=>",
+      "class": "equivalent",
+      "reason": "'slash <= 0' differs only for slash == 0, which a relative path cannot give; and then relative[0 ..< 0] is '' like the '' of the other branch."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:1425ccf36e174428:0",
+      "file": "src/spec_sentences.nim",
+      "line": 443,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "'slash < 1' differs only for slash == 0, i.e. a relative path beginning with '/', which cannot come from a file under the place."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:ROR:1ca6e85763e810b0:0",
+      "file": "src/spec_sentences.nim",
+      "line": 443,
+      "mutator": "ROR",
+      "original": "slash < 0",
+      "replacement": "<< -> <=>",
+      "class": "equivalent",
+      "reason": "'slash <= 0' differs only for slash == 0, which a path relative to the place cannot have."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:d85b615b96e5cf2e:0",
+      "file": "src/spec_sentences.nim",
+      "line": 451,
+      "mutator": "CVR",
+      "original": "2",
+      "replacement": "3",
+      "class": "equivalent",
+      "reason": "Index 3 of the tuple is the full path, index 2 the path inside the version. When version and directory are equal the full paths share the same prefix (place and version), so cmp on the full path orders them exactly like cmp on the inside name."
+    },
+    {
+      "fingerprint": "src/spec_sentences.nim:CVR:d85b615b96e5cf2e:1",
+      "file": "src/spec_sentences.nim",
+      "line": 451,
+      "mutator": "CVR",
+      "original": "2",
+      "replacement": "3",
+      "class": "equivalent",
+      "reason": "Same as the other index-3 mutant: with equal version and directory the full paths differ only in the inside part, so the order does not change."
+    },
+    {
+      "fingerprint": "src/spec_trace.nim:BLR:bccc8e53aacbcaa0:0",
+      "file": "src/spec_trace.nim",
+      "line": 55,
+      "mutator": "BLR",
+      "original": "false",
+      "replacement": "true",
+      "class": "equivalent",
+      "reason": "splitLines splits at \\r too, so no line starts with \\r and stripping leading \\r changes nothing"
+    },
+    {
+      "fingerprint": "src/spec_trace.nim:CVR:652add4522e15166:0",
+      "file": "src/spec_trace.nim",
+      "line": 116,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "whyNoReason returns \"\" or a reason of three or more characters (\"sdk\"), so > 0 and > 1 agree"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+2024-11-05	index.mdx		18	MUST+MUST NOT+REQUIRED+SHALL+SHALL NOT+SHOULD+SHOULD NOT+RECOMMENDED+NOT RECOMMENDED+MAY+OPTIONAL	keyword	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [BCP 14](https://datatracker.ietf.org/doc/html/bcp14) [[RFC2119](https://datatracker.ietf.org/doc/html/rfc2119)] [[RFC8174](https://datatracker.ietf.org/doc/html/rfc8174)] when, and only when, they appear in all capitals, as shown here.
+2024-11-05	index.mdx	Security and Trust & Safety	76	lower:must	lowercase	With this power comes important security and trust considerations that all implementors must carefully address.
+2024-11-05	index.mdx	Key Principles	83	lower:must	lowercase	Users must explicitly consent to and understand all data access and operations
+2024-11-05	index.mdx	Key Principles	84	lower:must	lowercase	Users must retain control over what data is shared and what actions are taken
+2024-11-05	index.mdx	Key Principles	85	lower:should	lowercase	Implementors should provide clear UIs for reviewing and authorizing activities
+2024-11-05	index.mdx	Key Principles	88	lower:must	lowercase	Hosts must obtain explicit user consent before exposing user data to servers
+2024-11-05	index.mdx	Key Principles	89	lower:must not	lowercase	Hosts must not transmit resource data elsewhere without user consent
+2024-11-05	index.mdx	Key Principles	90	lower:should	lowercase	User data should be protected with appropriate access controls
+2024-11-05	index.mdx	Key Principles	93	lower:must	lowercase	Tools represent arbitrary code execution and must be treated with appropriate caution
+2024-11-05	index.mdx	Key Principles	95	lower:must	lowercase	Hosts must obtain explicit user consent before invoking any tool
+2024-11-05	index.mdx	Key Principles	96	lower:should	lowercase	Users should understand what each tool does before authorizing its use
+2024-11-05	index.mdx	Key Principles	99	lower:must	lowercase	Users must explicitly approve any LLM sampling requests
+2024-11-05	index.mdx	Key Principles	100	lower:should	lowercase	Users should control:
+2024-11-05	index.mdx	Implementation Guidelines	108	SHOULD	keyword	While MCP itself cannot enforce these security principles at the protocol level, implementors SHOULD:
+2024-11-05	index.mdx	Implementation Guidelines	111	SHOULD	inherited	Build robust consent and authorization flows into their applications
+2024-11-05	index.mdx	Implementation Guidelines	112	SHOULD	inherited	Provide clear documentation of security implications
+2024-11-05	index.mdx	Implementation Guidelines	113	SHOULD	inherited	Implement appropriate access controls and data protections
+2024-11-05	index.mdx	Implementation Guidelines	114	SHOULD	inherited	Follow security best practices in their integrations
+2024-11-05	index.mdx	Implementation Guidelines	115	SHOULD	inherited	Consider privacy implications in their feature designs
+2025-06-18	schema.mdx	JSONRPCError / jsonrpcerror-error	13	SHOULD	keyword	The message SHOULD be limited to a concise single sentence.
+2025-06-18	schema.mdx	ResourceLink / resourcelink-title	168	lower:should	lowercase	If not provided, the name should be used for display (except for Tool, where annotations.title should be given precedence over using name, if present).
+2025-06-18	schema.mdx	TextResourceContents / textresourcecontents-text	186	lower:must	lowercase	This must only be set if the item can actually be represented as text (not binary data).
+2025-06-18	schema.mdx	PromptReference / promptreference-title	214	lower:should	lowercase	If not provided, the name should be used for display (except for Tool, where annotations.title should be given precedence over using name, if present).
+2025-06-18	basic/utilities/cancellation.mdx		7	lower:should	lowercase	Either side can send a cancellation notification to indicate that a previously-issued request should be terminated.
+2025-06-18	basic/utilities/cancellation.mdx	Behavior Requirements	32	MUST	keyword	Cancellation notifications MUST only reference requests that:
+2025-06-18	basic/utilities/cancellation.mdx	Behavior Requirements	35	MUST NOT	keyword	The `initialize` request MUST NOT be cancelled by clients
+2025-06-18	basic/utilities/cancellation.mdx	Behavior Requirements	36	SHOULD	keyword	Receivers of cancellation notifications SHOULD:
+2025-06-18	basic/utilities/cancellation.mdx	Behavior Requirements	40	MAY	keyword	Receivers MAY ignore cancellation notifications if:
+2025-06-18	basic/utilities/cancellation.mdx	Behavior Requirements	43	lower:cannot	lowercase	The request cannot be cancelled
+2025-06-18	basic/utilities/cancellation.mdx	Behavior Requirements	44	SHOULD	keyword	The sender of the cancellation notification SHOULD ignore any response to the request that arrives afterward
+2025-06-18	basic/utilities/cancellation.mdx	Timing Considerations	52	MUST	keyword	Both parties MUST handle these race conditions gracefully:
+2025-06-18	basic/utilities/cancellation.mdx	Implementation Notes	71	SHOULD	keyword	Both parties SHOULD log cancellation reasons for debugging
+2025-06-18	basic/utilities/cancellation.mdx	Implementation Notes	72	SHOULD	keyword	Application UIs SHOULD indicate when cancellation is requested
+2025-06-18	basic/utilities/cancellation.mdx	Error Handling	76	SHOULD	keyword	Invalid cancellation notifications SHOULD be ignored:
+2025-06-18	basic/utilities/cancellation.mdx	Error Handling	78	SHOULD	inherited	Unknown request IDs
+2025-06-18	basic/utilities/cancellation.mdx	Error Handling	79	SHOULD	inherited	Already completed requests
+2025-06-18	basic/utilities/cancellation.mdx	Error Handling	80	SHOULD	inherited	Malformed notifications
+2025-06-18	server/utilities/pagination.mdx	Pagination Model	20	MUST NOT	keyword	Page size is determined by the server, and clients MUST NOT assume a fixed page size
+2025-06-18	server/utilities/pagination.mdx	Implementation Guidelines	82	SHOULD	keyword	Servers SHOULD:
+2025-06-18	server/utilities/pagination.mdx	Implementation Guidelines	86	SHOULD	keyword	Clients SHOULD:
+2025-06-18	server/utilities/pagination.mdx	Implementation Guidelines	90	MUST	keyword	Clients MUST treat cursors as opaque tokens:
+2025-06-18	server/utilities/pagination.mdx	Error Handling	97	SHOULD	keyword	Invalid cursors SHOULD result in an error with code -32602 (Invalid params).
+2026-07-28	server/utilities/caching.mdx	Cacheable Results	13	MUST	keyword	Servers MUST include caching hints on results with `resultType: "complete"` returned by the following operations:
+2026-07-28	server/utilities/caching.mdx	Cacheable Results	16	MUST	inherited	`server/discover`
+2026-07-28	server/utilities/caching.mdx	Cacheable Results	17	MUST	inherited	`tools/list`
+2026-07-28	server/utilities/caching.mdx	Cacheable Results	18	MUST	inherited	`prompts/list`
+2026-07-28	server/utilities/caching.mdx	Cacheable Results	19	MUST	inherited	`resources/list`
+2026-07-28	server/utilities/caching.mdx	Cacheable Results	20	MUST	inherited	`resources/templates/list`
+2026-07-28	server/utilities/caching.mdx	Cacheable Results	21	MUST	inherited	`resources/read`
+2026-07-28	server/utilities/caching.mdx	Cache Key	29	MUST NOT	keyword	Clients MUST NOT serve a cached response for a request whose method or parameters differ from the request that produced it.
+2026-07-28	server/utilities/caching.mdx	Cache Key	34	MUST NOT	keyword	Results produced by retrying a request through the [multi round-trip requests](/specification/2026-07-28/basic/patterns/mrtr) mechanism&mdash;that is, requests carrying `inputResponses` or `requestState`&mdash;MUST NOT be cached, as they depend on inputs that are not part of the cache key.
+2026-07-28	server/utilities/caching.mdx	Cacheable Model	43	MAY	keyword	The <b>Time-to-live (TTL) Field</b>,`ttlMs`, is an integer value in milliseconds specifying how long the client MAY consider the result fresh.
+2026-07-28	server/utilities/caching.mdx	Time-to-Live (TTL) Field	48	MAY	keyword	The `ttlMs` field is a hint from the server indicating how long, in milliseconds, the client MAY consider the result fresh.
+2026-07-28	server/utilities/caching.mdx	Time-to-Live (TTL) Field	52	SHOULD	keyword	If `ttlMs` is `0`, the response SHOULD be considered immediately stale.
+2026-07-28	server/utilities/caching.mdx	Time-to-Live (TTL) Field	52	MAY	keyword	The client MAY re-fetch every time the result is needed.
+2026-07-28	server/utilities/caching.mdx	Time-to-Live (TTL) Field	54	SHOULD	keyword	If `ttlMs` is positive, the client SHOULD consider the result fresh for that many milliseconds after receiving the response.
+2026-07-28	server/utilities/caching.mdx	Time-to-Live (TTL) Field	56	SHOULD	keyword	If `ttlMs` is absent, clients SHOULD assume a default of `0` (immediately stale) and rely on their own caching heuristics or notifications.
+2026-07-28	server/utilities/caching.mdx	Time-to-Live (TTL) Field	56	lower:should	lowercase	This should only occur in older server versions.
+2026-07-28	server/utilities/caching.mdx	Time-to-Live (TTL) Field	58	SHOULD	keyword	If `ttlMs` is negative, clients SHOULD ignore it and treat it as `0`.
+2026-07-28	server/utilities/caching.mdx	Time-to-Live (TTL) Field	60	MUST	keyword	Servers MUST provide a `ttlMs` value that is `>= 0`.
+2026-07-28	server/utilities/caching.mdx	Time-to-Live (TTL) Field	63	MAY	keyword	Servers MAY change the underlying data before the TTL expires.
+2026-07-28	server/utilities/caching.mdx	Freshness Calculation	78	SHOULD	keyword	Once the TTL expires, the response is stale and the client SHOULD re-fetch on next access.
+2026-07-28	server/utilities/caching.mdx	Freshness Calculation	81	SHOULD NOT	keyword	Clients SHOULD NOT treat TTL as a polling interval that triggers automatic background refetches.
+2026-07-28	server/utilities/caching.mdx	Freshness Calculation	81	MUST	keyword	Implementations that do choose to poll MUST apply jitter and backoff.
+2026-07-28	server/utilities/caching.mdx	Freshness Calculation	86	MAY	keyword	Clients MAY re-fetch before the TTL expires if they have reason to believe the data has changed (e.g., receiving an unexpected error on a tool call indicating the method was not found or the parameters were invalid).
+2026-07-28	server/utilities/caching.mdx	Freshness Calculation	90	MAY	keyword	Clients MAY serve stale responses if errors occur during re-fetching (e.g., network issues, server downtime).
+2026-07-28	server/utilities/caching.mdx	Cache Scope Field	100	MAY	keyword	| `"public"` | The response does not contain user-specific data. Any client, shared gateway, or caching proxy MAY store and serve the cached response to any user. |
+2026-07-28	server/utilities/caching.mdx	Cache Scope Field	101	MAY+MUST NOT	keyword	| `"private"` | The response contains private data that is not meant to be shared between callers. Cached responses MAY be reused for the same authorization context. Caches MUST NOT be shared across authorization contexts (e.g. a different access token requires a different cache). |
+2026-07-28	server/utilities/caching.mdx	Interaction with Notifications	114	MAY	keyword	A server MAY provide `ttlMs` without advertising `listChanged: true` in its capabilities.
+2026-07-28	server/utilities/caching.mdx	Interaction with Notifications	116	MAY	keyword	A server MAY advertise `listChanged: true` and provide `ttlMs`.
+2026-07-28	server/utilities/caching.mdx	Interaction with Notifications	120	lower:should	lowercase	When a relevant notification is received while a cached response is still fresh, the notification invalidates the cached response and it should be considered immediately stale.
+2026-07-28	server/utilities/caching.mdx	Interaction with Pagination	155	MAY	keyword	Servers MAY return different `ttlMs` values on different pages (e.g., a longer TTL for early pages of a stable list, a shorter TTL for the final page).
+2026-07-28	server/utilities/caching.mdx	Interaction with Pagination	157	SHOULD	keyword	When a cached page expires, the client SHOULD re-fetch that page using its cursor.
+2026-07-28	server/utilities/caching.mdx	Interaction with Pagination	160	SHOULD	keyword	Clients that require a consistent snapshot of the full list SHOULD re-fetch from the beginning (without a cursor).
+2026-07-28	server/utilities/caching.mdx	Interaction with Pagination	162	SHOULD	keyword	If a cursor becomes invalid (e.g., the server returns an error for a previously valid cursor), the client SHOULD discard all cached pages and re-fetch from the beginning.
+2026-07-28	server/utilities/caching.mdx	Interaction with Pagination	166	MUST	keyword	Servers MUST apply the same `cacheScope` to all response pages for a given list request.
+2026-07-28	server/utilities/caching.mdx	Interaction with Pagination	166	MUST	keyword	For example, if the first page of a `tools/list` response has `cacheScope: "private"`, all subsequent pages for that request MUST also be `"private"`.
+2026-07-28	server/utilities/caching.mdx	Security Considerations	173	MUST	keyword	Servers MUST be aware that responses with a `"public"` `cacheScope` may be shared between callers even if the Result is coming from an authenticated endpoint.
+2026-07-28	server/utilities/caching.mdx	Security Considerations	177	lower:should	lowercase	should ensure that the `cacheScope` correctly reflects the intended visibility of the primitive.
+2026-07-28	server/utilities/caching.mdx	Security Considerations	178	MUST+MUST NOT	keyword	MUST apply appropriate per-primitive access controls, and MUST NOT rely on `cacheScope` alone to prevent unauthorized access to primitives.
